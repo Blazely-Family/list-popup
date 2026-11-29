@@ -8,11 +8,11 @@
  * See README.md for the config reference.
  */
 
-const VERSION = "0.19.1";
+const VERSION = "0.19.2";
 
 // Named colours match status-strip-card's pill colours; any CSS colour works too.
 const COLOURS = {
-  yellow: { bg: "#ffc107", fg: "#1c1d21" },
+  yellow: { bg: "#ffb300", fg: "var(--blazely-active-icon-color, #1c1d21)" },
   green: { bg: "#43a047", fg: "#f1f8f1" },
   blue: { bg: "#3a7ca5", fg: "#f2f8fc" },
   red: { bg: "#db4437", fg: "#fdf1f0" },
@@ -26,7 +26,7 @@ function esc(s) {
 
 function colourOf(name) {
   if (!name) return COLOURS.quiet;
-  return COLOURS[name] || { bg: name, fg: "#1c1d21" };
+  return COLOURS[name] || { bg: name, fg: "var(--blazely-active-icon-color, #1c1d21)" };
 }
 
 function currentHass() {
@@ -39,7 +39,7 @@ const THEME_VARS = [
   "--list-popup-background", "--list-popup-border", "--list-popup-backdrop", "--list-popup-shadow", "--list-popup-scrim",
   "--ha-dialog-surface-background", "--mdc-theme-surface", "--ha-card-border-color", "--divider-color",
   "--primary-text-color", "--secondary-text-color", "--ha-font-family-body",
-  "--state-light-active-color", "--amber-color",
+  "--state-light-active-color", "--amber-color", "--blazely-active-icon-color",
 ];
 
 class ListPopup extends HTMLElement {
